@@ -18,7 +18,9 @@ Menyajikan perbandingan dan tren indikator pembangunan ekonomi, kesehatan, demog
 2. **Line Chart — Tren Harapan Hidup (2005–2023):** Menampilkan perubahan angka harapan hidup saat lahir dari tahun ke tahun per negara terpilih (`spanGaps: false` agar nilai kosong tidak disamarkan).
 3. **Pie Chart — Proporsi Populasi Negara ASEAN:** Menunjukkan komposisi dan persentase jumlah penduduk tiap negara terhadap total populasi ASEAN pada tahun terpilih.
 4. **Line Chart — Tren Emisi CO2 per Kapita (2005–2023):** Melengkapi analisis pembangunan dengan perspektif keberlanjutan lingkungan melalui perbandingan emisi CO2 per kapita antarnegara.
-5. **KPI Cards & Filter Interaktif:** 4 kartu ringkasan dengan animasi *count-up* (PDB per kapita tertinggi, rata-rata harapan hidup, total populasi ASEAN, rata-rata emisi CO2) yang berubah mengikuti dropdown tahun (2005–2023). Grafik tren dilengkapi dropdown grup negara, chip multi-negara berwarna konsisten, toggle legend Chart.js, serta tombol **Mode Gelap / Mode Terang** bertema *Warm Editorial*.
+5. **Bubble Chart — Korelasi PDB vs Harapan Hidup:** Memetakan hubungan PDB per kapita (sumbu X), harapan hidup (sumbu Y), dan ukuran populasi (radius bubble) secara simultan.
+6. **Stacked Area Chart — Komposisi Populasi Historis (2005–2023):** Memvisualisasikan akumulasi pertumbuhan penduduk ASEAN lintas tahun dengan palet warna **Tableau 10 Classic** yang konsisten.
+7. **BI Workspace & Interaktivitas:** Dilengkapi sidebar navigasi (*Overview*, *Explore* grid 3 kolom, *Favorites ★*, *Recents*, *Data Table + Export CSV*, *Data Sources*), pencarian global, filter tahun & multi-negara, modal tampilan penuh per chart, 4 KPI *count-up*, serta toggle **Mode Gelap / Mode Terang**.
 
 ## Teknologi
 HTML5, CSS3 (CSS Grid & CSS Variables), JavaScript (Vanilla), Chart.js (`4.4.7` via CDN), GitHub, Vercel
