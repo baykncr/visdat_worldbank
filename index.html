@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Dashboard interaktif indikator pembangunan 10 negara ASEAN (2005–2023) bersumber dari World Bank Open Data API."
+  />
+  <title>Dashboard Indikator Pembangunan Dunia — ASEAN (World Bank)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="site-header fade-in">
+      <div class="header-main">
+        <p class="eyebrow">World Bank Open Data · ASEAN 2005–2023</p>
+        <h1 class="site-title">Dashboard Indikator Pembangunan Dunia</h1>
+        <p class="site-subtitle">
+          Analisis perbandingan dan tren PDB per kapita, harapan hidup, populasi, serta emisi CO<sub>2</sub>
+          pada 10 negara anggota ASEAN.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <div
+          id="source-badge"
+          class="source-badge is-loading"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span id="source-badge-text">Memuat data…</span>
+        </div>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Ubah mode tampilan terang atau gelap"
+          aria-pressed="false"
+        >
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span id="theme-toggle-label">Mode Gelap</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Loading / Error Banner -->
+    <section
+      id="status-banner"
+      class="status-banner"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span id="status-spinner" class="spinner" aria-hidden="true"></span>
+      <p id="status-message" class="status-message">Mengambil data dari World Bank API…</p>
+      <button id="retry-button" class="btn-secondary" type="button" hidden>
+        Coba Lagi
+      </button>
+    </section>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Filter Bar -->
+      <section class="filter-bar card fade-in" aria-label="Filter Data Dashboard">
+        <div class="filter-controls">
+          <div class="filter-group">
+            <label for="year-select" class="filter-label">Tahun (Bar, Pie &amp; KPI)</label>
+            <select id="year-select" class="filter-select" aria-label="Pilih tahun indikator">
+              <option value="2023" selected>2023</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="country-preset" class="filter-label">Grup Negara (Tren Garis)</label>
+            <select id="country-preset" class="filter-select" aria-label="Pilih grup negara untuk grafik tren">
+              <option value="all" selected>Semua ASEAN (10 Negara)</option>
+              <option value="asean5">ASEAN-5 (IDN, MYS, SGP, THA, PHL)</option>
+              <option value="emerging">Ekonomi Berkembang (IDN, VNM, PHL, KHM, LAO, MMR)</option>
+              <option value="high-income">PDB Tertinggi (SGP, BRN, MYS, THA)</option>
+              <option value="custom">Kustom (Pilihan Manual)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="country-chips-section">
+          <div class="country-chips-header">
+            <span class="filter-label">Pilih Negara untuk Grafik Tren</span>
+            <span id="selected-country-count" class="chip-counter">10 / 10 negara</span>
+          </div>
+          <div
+            id="country-chips"
+            class="country-chips"
+            role="group"
+            aria-label="Filter pilihan negara ASEAN"
+          >
+            <!-- Diisi dinamis oleh js/main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" aria-label="Ringkasan Indikator Utama">
+        <article class="kpi-card card fade-in" style="--delay: 60ms">
+          <div class="kpi-top">
+            <span class="kpi-tag">Ekonomi</span>
+            <span class="kpi-year" data-kpi-year>2023</span>
+          </div>
+          <h2 class="kpi-title">PDB per Kapita Tertinggi</h2>
+          <p id="kpi-gdp-value" class="kpi-value">—</p>
+          <p id="kpi-gdp-sub" class="kpi-sub">Menunggu data…</p>
+        </article>
+
+        <article class="kpi-card card fade-in" style="--delay: 120ms">
+          <div class="kpi-top">
+            <span class="kpi-tag kpi-tag--terracotta">Kesehatan</span>
+            <span class="kpi-year" data-kpi-year>2023</span>
+          </div>
+          <h2 class="kpi-title">Rata-rata Harapan Hidup</h2>
+          <p id="kpi-le-value" class="kpi-value">—</p>
+          <p id="kpi-le-sub" class="kpi-sub">Menunggu data…</p>
+        </article>
+
+        <article class="kpi-card card fade-in" style="--delay: 180ms">
+          <div class="kpi-top">
+            <span class="kpi-tag kpi-tag--ochre">Demografi</span>
+            <span class="kpi-year" data-kpi-year>2023</span>
+          </div>
+          <h2 class="kpi-title">Total Populasi ASEAN</h2>
+          <p id="kpi-pop-value" class="kpi-value">—</p>
+          <p id="kpi-pop-sub" class="kpi-sub">Menunggu data…</p>
+        </article>
+
+        <article class="kpi-card card fade-in" style="--delay: 240ms">
+          <div class="kpi-top">
+            <span class="kpi-tag kpi-tag--slate">Lingkungan</span>
+            <span class="kpi-year" data-kpi-year>2023</span>
+          </div>
+          <h2 class="kpi-title">Rata-rata Emisi CO<sub>2</sub></h2>
+          <p id="kpi-co2-value" class="kpi-value">—</p>
+          <p id="kpi-co2-sub" class="kpi-sub">Menunggu data…</p>
+        </article>
+      </section>
+
+      <!-- Chart Grid -->
+      <section class="chart-grid" aria-label="Visualisasi Indikator Pembangunan">
+        <article class="chart-card card fade-in" style="--delay: 100ms">
+          <div class="chart-card-header">
+            <div>
+              <span class="chart-kicker">Perbandingan Kategori · Bar Chart</span>
+              <h2 class="chart-heading">PDB per Kapita Antarnegara ASEAN</h2>
+            </div>
+            <span class="chart-unit">US$ / kapita</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-gdp" aria-label="Bar chart PDB per kapita antarnegara ASEAN"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card card fade-in" style="--delay: 160ms">
+          <div class="chart-card-header">
+            <div>
+              <span class="chart-kicker">Tren Historis · Line Chart</span>
+              <h2 class="chart-heading">Tren Harapan Hidup (2005–2023)</h2>
+            </div>
+            <span class="chart-unit">Tahun</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-life-expectancy" aria-label="Line chart tren harapan hidup negara ASEAN 2005 sampai 2023"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card card fade-in" style="--delay: 220ms">
+          <div class="chart-card-header">
+            <div>
+              <span class="chart-kicker">Proporsi Komposisi · Pie Chart</span>
+              <h2 class="chart-heading">Proporsi Populasi Negara ASEAN</h2>
+            </div>
+            <span class="chart-unit">Jiwa (%)</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-population" aria-label="Pie chart proporsi populasi negara ASEAN"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card card fade-in" style="--delay: 280ms">
+          <div class="chart-card-header">
+            <div>
+              <span class="chart-kicker">Analisis Lingkungan · Line Chart</span>
+              <h2 class="chart-heading">Tren Emisi CO<sub>2</sub> per Kapita (2005–2023)</h2>
+            </div>
+            <span class="chart-unit">ton CO<sub>2</sub>e / kapita</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-co2" aria-label="Line chart tren emisi CO2 per kapita negara ASEAN 2005 sampai 2023"></canvas>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer fade-in">
+      <div class="footer-left">
+        <strong>Sumber Data:</strong>
+        <a href="https://data.worldbank.org" target="_blank" rel="noopener noreferrer">
+          World Bank Open Data API (v2)
+        </a>
+        — Indikator: <code>NY.GDP.PCAP.CD</code>, <code>SP.DYN.LE00.IN</code>,
+        <code>SP.POP.TOTL</code>, <code>EN.GHG.CO2.PC.CE.AR5</code>.
+      </div>
+      <div class="footer-right">
+        Bayu Kuncoro Adi (2311102031) · CAK4XBB3 Visualisasi Data · Telkom University Purwokerto
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chart.js CDN (versi dipin 4.4.7) & Scripts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/kpi.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
