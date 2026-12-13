@@ -33,7 +33,7 @@ Tanpa build tool dan tanpa `npm install`:
 
 ## Link Repository & Deployment
 - **GitHub Repository:** https://github.com/baykncr/visdat_worldbank
-- **Vercel Live Demo:** https://asean-worldbank-dashboard-bayukuncoroadi.vercel.app
+- **Vercel Live Demo:** https://asean-worldbank-dashboard-bayukunco.vercel.app
 
 ## Screenshot
 ### Desktop
